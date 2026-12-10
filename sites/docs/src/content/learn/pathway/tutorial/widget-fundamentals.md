@@ -88,6 +88,14 @@ In this case, the constructor accepts two parameters:
 
 Passing data into widget constructors is at the core of making widgets reusable.
 
+The `const` on the constructor lets you create a `Tile` as a compile-time
+constant when its arguments are constants. The expression
+`const Tile('A', HitType.hit)` reuses the same widget instance wherever that
+exact constant is used. When Flutter encounters the same widget instance during an update,
+it can skip updating that widget from its parent. You can also call this
+constructor without `const` when the letter or result comes from the game
+at runtime.
+
 [constructor]: {{site.dart-site}}/language/constructors
 [enum value]: {{site.dart-site}}/language/enums
 
